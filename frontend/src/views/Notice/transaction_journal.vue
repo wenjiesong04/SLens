@@ -21,6 +21,7 @@ import {
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
 import { get, del } from '@/utils/http'
+import { formatDateTime } from '@/utils/time'
 
 // 定义操作记录接口
 interface TransactionRecord {
@@ -195,16 +196,7 @@ const clearAllRecords = async () => {
 
 // 格式化时间
 const formatTime = (timestamp: string) => {
-  const date = new Date(timestamp)
-  return date.toLocaleString('en-US', {
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  }).replace(/\//g, '/')
+  return formatDateTime(timestamp, { includeSeconds: true })
 }
 
 // 获取操作描述

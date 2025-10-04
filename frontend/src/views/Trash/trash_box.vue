@@ -5,6 +5,7 @@ import {get, patch, del} from '@/utils/http'
 import {useUserStore} from '@/stores/user'
 import {ElMessage, ElMessageBox} from 'element-plus'
 import {RefreshLeft, Delete} from '@element-plus/icons-vue'
+import { formatShortTime } from '@/utils/time'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -67,15 +68,7 @@ const toggleSort = (field: 'deleted_time' | 'title' | 'type') => {
 
 // 通用日期格式化
 const fmt = (v: any) => {
-  if (!v) return ''
-  const d = new Date(v)
-  if (isNaN(d.getTime())) return String(v)
-  return d.toLocaleString(undefined, {
-    month: 'numeric',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-  })
+  return formatShortTime(v)
 }
 
 // 将后端返回的类型名规范成样式类

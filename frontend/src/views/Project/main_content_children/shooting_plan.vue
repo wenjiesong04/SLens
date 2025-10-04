@@ -9,6 +9,7 @@ import {useProjectsStore} from '@/stores/projects'
 import {useUserStore} from '@/stores/user'
 import {usePlanSelection} from '@/composables/usePlanSelection'
 import { logPlanUpdate } from '@/utils/transactionLogger'
+import { formatDate } from '@/utils/time'
 
 const router = useRouter()
 const route = useRoute()
@@ -52,11 +53,7 @@ const formatDateTime = (date: string, time: string) => {
     try {
       const dateObj = new Date(date)
       if (!isNaN(dateObj.getTime())) {
-        result += dateObj.toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric'
-        })
+        result += formatDate(dateObj, { includeYear: true })
       }
     } catch (e) {
       // 如果日期格式不正确，直接显示原始值

@@ -141,7 +141,7 @@ const logout = () => {
   // 清理项目状态
   projectsStore.clear()
 
-  // 清理用户状态
+  // 只清理当前标签页的用户状态
   userStore.clearUser()
 
   // 清理sessionStorage中的用户相关数据，但保留tabId

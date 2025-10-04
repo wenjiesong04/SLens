@@ -147,7 +147,21 @@ def get_email_captcha():
 
         # 获取邮件配置
         sender = current_app.config.get('MAIL_DEFAULT_SENDER')
-        print(f"邮件配置: sender={sender}")
+        mail_server = current_app.config.get('MAIL_SERVER')
+        mail_username = current_app.config.get('MAIL_USERNAME')
+        mail_password = current_app.config.get('MAIL_PASSWORD')
+        
+        print(f"邮件配置检查:")
+        print(f"  MAIL_SERVER: {mail_server}")
+        print(f"  MAIL_USERNAME: {mail_username}")
+        print(f"  MAIL_PASSWORD: {'***' if mail_password else 'None'}")
+        print(f"  MAIL_DEFAULT_SENDER: {sender}")
+        
+        if not sender:
+            return jsonify({"code": 500, "message": "Mail sender not configured. Please check MAIL_DEFAULT_SENDER in .env file.", "data": None})
+        
+        if not mail_username or not mail_password:
+            return jsonify({"code": 500, "message": "Mail credentials not configured. Please check MAIL_USERNAME and MAIL_PASSWORD in .env file.", "data": None})
         
         message = Message(subject="SLens register Captcha: ", recipients=[email],
                           sender=sender,

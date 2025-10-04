@@ -8,6 +8,7 @@ import { useUserStore } from '@/stores/user'
 import { useProjectsStore } from '@/stores/projects'
 import { useTemplatesStore } from '@/stores/templates'
 import { logProjectCreate, logImport } from '@/utils/transactionLogger'
+import { formatShortTime } from '@/utils/time'
 
 const router = useRouter()
 
@@ -282,18 +283,7 @@ const fetchShootingPlans = async (): Promise<void> => {
 
 // 工具函数
 const formatTime = (timeStr: string): string => {
-  if (!timeStr) return ''
-  try {
-    const date = new Date(timeStr)
-    return date.toLocaleString('zh-CN', {
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit'
-    })
-  } catch {
-    return timeStr
-  }
+  return formatShortTime(timeStr)
 }
 
 const getTimePeriodText = (period: string): string => {

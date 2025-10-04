@@ -82,4 +82,3 @@ class FallbackImageService:
 
 # 全局实例
 fallback_service = FallbackImageService()
-

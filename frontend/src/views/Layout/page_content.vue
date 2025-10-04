@@ -5,10 +5,10 @@ import { ref, computed, onMounted } from "vue"
 import { useProjectsStore } from '@/stores/projects'
 import { useUserStore } from '@/stores/user'
 import { useRoute } from 'vue-router'
+import { formatShortTime } from '@/utils/time'
 
 const router = useRouter()
 const route = useRoute()
-const user = ref<any>(null)
 const userStore = useUserStore()
 const open = ref(true)
 const userInfoLoading = ref(false)
@@ -22,10 +22,7 @@ const toggleSortDirection = () => {
 
 // 通用日期格式化
 const fmt = (v: any) => {
-  if (!v) return ''
-  const d = new Date(v)
-  if (isNaN(d.getTime())) return String(v)
-  return d.toLocaleString(undefined, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  return formatShortTime(v)
 }
 
 // 将后端返回的类型名规范成样式类
@@ -70,23 +67,20 @@ const getUserInfo = async () => {
       return
     }
 
-    // 检查用户是否发生变化
-    const userIdChanged = !user.value ||
-      ((user.value.id ?? user.value.user_id) !== (loaded.id ?? loaded.user_id))
-
-    user.value = loaded
-
     // 获取最新点数信息
-    const res = await get(`/slens/user/balance?user_id=${user.value.user_id}`)
+    const res = await get(`/slens/user/balance?user_id=${loaded.user_id}`)
     if (res.code === 200) {
-      user.value.balance_count = res.data.balance_count
-      user.value.permissions = res.data.permissions
+      const updatedUser = {
+        ...loaded,
+        balance_count: res.data.balance_count,
+        permissions: res.data.permissions
+      }
+      // 更新userStore中的数据
+      userStore.saveUser(updatedUser)
     }
 
-    // 如果用户发生变化，重新获取项目数据
-    if (userIdChanged) {
-      await projectsStore.fetchByUser(user.value.user_id)
-    }
+    // 重新获取项目数据
+    await projectsStore.fetchByUser(loaded.user_id)
   } catch (error) {
     console.error('Failed to get user info:', error)
     await router.push('/login')
@@ -94,6 +88,9 @@ const getUserInfo = async () => {
     userInfoLoading.value = false
   }
 }
+
+// 监听userStore的变化，实时更新侧边栏显示
+const user = computed(() => userStore.user)
 
 // 处理Trash Box点击
 const handleTrashBoxClick = () => {

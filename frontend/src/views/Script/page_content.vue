@@ -8,6 +8,7 @@ import { useTemplatesStore } from '@/stores/templates'
 import { ElEmpty, ElMessage, ElMessageBox } from 'element-plus'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import { logProjectUpdate } from '@/utils/transactionLogger'
+import { formatShortTime } from '@/utils/time'
 
 const router = useRouter()
 const user = ref<any>(null)
@@ -27,10 +28,7 @@ const handleTrashBoxClick = () => {
 
 // 通用日期格式化
 const fmt = (v: any) => {
-  if (!v) return ''
-  const d = new Date(v)
-  if (isNaN(d.getTime())) return String(v)
-  return d.toLocaleString(undefined, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  return formatShortTime(v)
 }
 
 // 将后端返回的类型名规范成样式类

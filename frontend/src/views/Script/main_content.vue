@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { put, del } from '@/utils/http'
+import { formatDate } from '@/utils/time'
 
 // 当前选中的项目
 const selectedProject = ref<any>(null)
@@ -105,7 +106,7 @@ const exportToPDF = () => {
         <body>
           <h1>${selectedProject.value.title}</h1>
           <div class="script-content">${scriptContent.value}</div>
-          <div class="footer">Exported from SLens - ${new Date().toLocaleDateString()}</div>
+          <div class="footer">Exported from SLens - ${formatDate(new Date())}</div>
         </body>
       </html>
     `
@@ -138,7 +139,7 @@ const exportToPDF = () => {
 const exportToTXT = () => {
   try {
     const title = selectedProject.value.title || 'Untitled Script'
-    const content = `${title}\n${'='.repeat(title.length)}\n\n${scriptContent.value}\n\n---\nExported from SLens - ${new Date().toLocaleDateString()}`
+    const content = `${title}\n${'='.repeat(title.length)}\n\n${scriptContent.value}\n\n---\nExported from SLens - ${formatDate(new Date())}`
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
     const url = URL.createObjectURL(blob)

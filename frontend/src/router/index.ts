@@ -179,39 +179,9 @@ const getCurrentTabId = (): string => {
 router.beforeEach((to, from, next) => {
   const currentTabId = getCurrentTabId()
   
-  // 首先检查当前标签页的用户数据
+  // 只检查当前标签页的用户数据
   const userKey = `user_${currentTabId}`
-  let userStr = localStorage.getItem(userKey)
-  
-  // 如果没有当前标签页的数据，检查是否有其他标签页的用户数据
-  if (!userStr) {
-    let latestUser = null
-    let latestTime = 0
-    
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i)
-      if (key && key.startsWith('user_tab_')) {
-        try {
-          const userData = JSON.parse(localStorage.getItem(key) || '{}')
-          if (userData.id || userData.user_id) {
-            const loginTime = userData.loginTime ? new Date(userData.loginTime).getTime() : 0
-            if (loginTime > latestTime) {
-              latestTime = loginTime
-              latestUser = userData
-            }
-          }
-        } catch (e) {
-          // 忽略解析错误
-        }
-      }
-    }
-    
-    if (latestUser) {
-      // 将找到的用户数据复制到当前标签页
-      localStorage.setItem(userKey, JSON.stringify(latestUser))
-      userStr = JSON.stringify(latestUser)
-    }
-  }
+  const userStr = localStorage.getItem(userKey)
   
   const isLoginPage = to.path === '/login' || to.path === '/register' || to.path === '/'
 

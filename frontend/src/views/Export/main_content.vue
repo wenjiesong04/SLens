@@ -11,6 +11,7 @@ import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import * as XLSX from 'xlsx'
 import { logExport } from '@/utils/transactionLogger'
+import { formatDate } from '@/utils/time'
 
 // 路由信息
 const route = useRoute()
@@ -764,13 +765,13 @@ const generatePDFContent = () => {
         <h2>${title}${planName ? ` - ${planName}` : ''}</h2>
         <div class="project-info">
           <strong>Export Type:</strong> ${pageTitle.value}<br>
-          <strong>Export Date:</strong> ${new Date().toLocaleDateString()}<br>
+          <strong>Export Date:</strong> ${formatDate(new Date())}<br>
           <strong>${exportType.value === 'shooting_plan' ? 'Total Plans:' : 'Total Shots:'}</strong> ${getTotalItems()}<br>
           ${exportType.value === 'shooting_plan' ? `<strong>Total Shots:</strong> ${getTotalShots()}<br>` : ''}
           ${exportType.value !== 'shooting_plan' ? `<strong>Total Duration:</strong> ${getTotalDuration()}s<br>` : ''}
         </div>
         ${content}
-        <div class="footer">Exported from SLens - ${new Date().toLocaleDateString()}</div>
+        <div class="footer">Exported from SLens - ${formatDate(new Date())}</div>
       </body>
     </html>
   `

@@ -51,6 +51,13 @@ DASHSCOPE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completi
 DASHSCOPE_IMAGE_URL = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis"
 API_KEY = os.getenv("DASHSCOPE_API_KEY")
 
+# 调试：检查API密钥是否正确加载
+print(f"🔍 DEBUG: DASHSCOPE_API_KEY loaded: {'Yes' if API_KEY else 'No'}")
+if API_KEY:
+    print(f"🔍 DEBUG: API_KEY prefix: {API_KEY[:10]}...")
+else:
+    print("❌ ERROR: DASHSCOPE_API_KEY is not set!")
+
 def resolve_image_size(settings: dict | None) -> str:
     """返回安全的尺寸字符串，如 '1024x1024'，带有合理的默认值"""
     if not settings:
